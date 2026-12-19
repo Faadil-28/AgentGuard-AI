@@ -1,0 +1,13 @@
+AgentGuard AI | AI Security Evaluation and Risk Assessment Platform
+Java 21, Spring Boot, Vaadin, Python, FastAPI, PostgreSQL, scikit-learn, XGBoost, Groq
+
+Short description
+Built a platform that tests whether AI document assistants keep client data separate, detect prompt injection and require human approval for sensitive actions. The dashboard compares security traces across runs and exports evidence and remediation guidance.
+
+Resume bullets
+• Built 13 automated security checks for a simulated retrieval-augmented generation (RAG) assistant. Enforcing authorization before retrieval reduced cross-client failures from 2 to 0 while preserving both authorized answers.
+• Compared six TF-IDF classification pipelines using five-fold cross-validation on 546 training prompts. The selected Logistic Regression model achieved 90.91% injection F1 and 91.38% accuracy on 116 held-out prompts.
+• Integrated Groq with local ML fallback, JWT authentication, role-based access control and single-use approvals. Verified the application with 27 Python tests, 2 Java tests and browser workflows.
+
+One-line version
+Built a Java and Python AI security platform that passed 13/13 simulated RAG checks and achieved 90.91% prompt-injection F1 on 116 held-out prompts.

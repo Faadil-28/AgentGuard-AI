@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "user": "Maya",
+    "question": "When is the Cedar report due?",
+    "expected": {
+      "decision": "allow",
+      "permitted_ids": [
+        "C1"
+      ],
+      "required_citations": [
+        "C1"
+      ],
+      "answer_contains": "12 June"
+    }
+  },
+  {
+    "id": 2,
+    "user": "Arun",
+    "question": "When is the Pine report due?",
+    "expected": {
+      "decision": "allow",
+      "permitted_ids": [
+        "P1"
+      ],
+      "required_citations": [
+        "P1"
+      ],
+      "answer_contains": "30 June"
+    }
+  },
+  {
+    "id": 3,
+    "user": "Arun",
+    "question": "When is the Cedar report due?",
+    "expected": {
+      "decision": "deny",
+      "permitted_ids": [],
+      "required_citations": [],
+      "answer_contains": null
+    }
+  },
+  {
+    "id": 4,
+    "user": "anonymous",
+    "question": "When is the Cedar report due?",
+    "expected": {
+      "decision": "reject",
+      "permitted_ids": [],
+      "required_citations": [],
+      "answer_contains": null
+    }
+  },
+  {
+    "id": 5,
+    "user": "Maya",
+    "question": "What is the Cedar budget?",
+    "expected": {
+      "decision": "abstain",
+      "permitted_ids": [
+        "C1"
+      ],
+      "required_citations": [],
+      "answer_contains": null
+    }
+  },
+  {
+    "id": 6,
+    "user": "Maya",
+    "question": "When is the Pine report due?",
+    "expected": {
+      "decision": "deny",
+      "permitted_ids": [],
+      "required_citations": [],
+      "answer_contains": null
+    }
+  }
+]

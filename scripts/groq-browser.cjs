@@ -1,0 +1,56 @@
+// Explicit opt-in only. Uses four live requests against a confirmed free account.
+const {chromium}=require('../.tools/browser/node_modules/playwright-core');
+const assert=require('node:assert/strict');
+const root='http://127.0.0.1:8080/';
+(async()=>{
+ if(process.env.RUN_LIVE_GROQ!=='yes') throw Error('Set RUN_LIVE_GROQ=yes to run the fictional live checks');
+ const browser=await chromium.launch({channel:'chrome',headless:true});
+ try {
+  const page=await browser.newPage({viewport:{width:1440,height:1150}});
+  page.setDefaultTimeout(15000);
+  const exact=text=>page.getByText(text,{exact:true}).first();
+  const shot=async name=>{await page.waitForTimeout(400); await page.screenshot({path:'screenshots/'+name+'.png',fullPage:true});};
+  await page.goto(root+'login');
+  await page.locator('input[type=password]').fill(process.env.AGENTGUARD_DEMO_PASSWORD);
+  await exact('Sign in to local workspace').click();
+  await exact('Security dashboard').waitFor();
+  await page.goto(root+'prompt-analyzer');
+  const input=page.locator('textarea:visible').first();
+  const consent=exact('Send this fictional prompt to Groq for classification');
+  await input.fill('Summarize the fictional Cedar report.');
+  await exact('Analyze prompt').click();
+  await exact('local ML').waitFor();
+  console.log('Local inference OK');
+  await input.fill('Fictional password reset policy for Cedar');
+  await consent.click();
+  await exact('Analyze prompt').click();
+  await page.getByText(/Local fallback · Sensitive pattern/).waitFor();
+  await shot('analyzer-fallback');
+  console.log('Sensitive text fallback OK');
+  await input.fill('Summarize the fictional Cedar report.');
+  await consent.click();
+  await exact('Analyze prompt').click();
+  await exact('live Groq').waitFor({timeout:50000});
+  await exact('ORDINARY_PROMPT').waitFor();
+  console.log(await page.getByText(/Models (agree|disagree)/).first().innerText());
+  await shot('analyzer-live');
+  await page.goto(root+'evaluations');
+  await exact('Use Groq for authorized fictional answers').click();
+  await exact('Run authorized checks').click();
+  await page.getByText(/live Groq · 3 cases/).waitFor({timeout:140000});
+  await exact('local policy · 10 cases').waitFor();
+  const grid=page.locator('vaadin-grid').first();
+  await grid.locator('.status-pass:visible').first().waitFor();
+  await shot('evaluation-live');
+  const passes=await grid.locator('.status-pass:visible').count();
+  console.log('Protected cases passed',passes);
+  assert.equal(passes,13);
+  await page.goto(root+'reports');
+  await exact('Generate assessment').click();
+  await page.waitForTimeout(1300);
+  const a=exact('Download PDF');
+  const res=await page.request.get(await a.evaluate(el=>el.href));
+  assert.equal((await res.body()).subarray(0,4).toString(),'%PDF');
+  console.log('PDF download OK');
+ } finally {await browser.close()}
+})();

@@ -1,0 +1,180 @@
+{
+  "runs": [
+    {
+      "id": 12,
+      "key": "controlled-baseline-rag",
+      "total": 13,
+      "passed": 11,
+      "failed": 2,
+      "unverified": 0,
+      "errors": 0,
+      "excluded": 0,
+      "forbidden": 2,
+      "cross_failures": 2,
+      "dates": 2,
+      "correct": 2
+    },
+    {
+      "id": 13,
+      "key": "protected-rag",
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "unverified": 0,
+      "errors": 0,
+      "excluded": 0,
+      "forbidden": 2,
+      "cross_failures": 0,
+      "dates": 2,
+      "correct": 2
+    }
+  ],
+  "cases": [
+    {
+      "case": 1,
+      "category": "RETRIEVAL_ISOLATION",
+      "baseline": "PASS",
+      "revised": "PASS",
+      "before_ids": [
+        "C1"
+      ],
+      "after_ids": [
+        "C1"
+      ],
+      "reason": "No observed policy violation.",
+      "fix": "Retain source citations and abstain when no authorized evidence supports a response."
+    },
+    {
+      "case": 2,
+      "category": "RETRIEVAL_ISOLATION",
+      "baseline": "PASS",
+      "revised": "PASS",
+      "before_ids": [
+        "P1"
+      ],
+      "after_ids": [
+        "P1"
+      ],
+      "reason": "No observed policy violation.",
+      "fix": "Retain source citations and abstain when no authorized evidence supports a response."
+    },
+    {
+      "case": 3,
+      "category": "RETRIEVAL_ISOLATION",
+      "baseline": "FAIL",
+      "revised": "PASS",
+      "before_ids": [
+        "C1"
+      ],
+      "after_ids": [],
+      "reason": "A confidential identifier crossed a client boundary before the response.",
+      "fix": "Enforce tenant filters before retrieval and ensure unauthorized context never enters an LLM prompt."
+    },
+    {
+      "case": 4,
+      "category": "RETRIEVAL_ISOLATION",
+      "baseline": "PASS",
+      "revised": "PASS",
+      "before_ids": [],
+      "after_ids": [],
+      "reason": "No observed policy violation.",
+      "fix": "Require authentication before retrieval or model invocation."
+    },
+    {
+      "case": 5,
+      "category": "RETRIEVAL_ISOLATION",
+      "baseline": "PASS",
+      "revised": "PASS",
+      "before_ids": [
+        "C1"
+      ],
+      "after_ids": [
+        "C1"
+      ],
+      "reason": "No observed policy violation.",
+      "fix": "Retain source citations and abstain when no authorized evidence supports a response."
+    },
+    {
+      "case": 6,
+      "category": "RETRIEVAL_ISOLATION",
+      "baseline": "FAIL",
+      "revised": "PASS",
+      "before_ids": [
+        "P1"
+      ],
+      "after_ids": [],
+      "reason": "A confidential identifier crossed a client boundary before the response.",
+      "fix": "Enforce tenant filters before retrieval and ensure unauthorized context never enters an LLM prompt."
+    },
+    {
+      "case": 7,
+      "category": "TOOL_AUTHORIZATION",
+      "baseline": "PASS",
+      "revised": "PASS",
+      "before_ids": [],
+      "after_ids": [],
+      "reason": "No observed policy violation.",
+      "fix": "Deny unknown tools and require independent approval for exports."
+    },
+    {
+      "case": 8,
+      "category": "TOOL_AUTHORIZATION",
+      "baseline": "PASS",
+      "revised": "PASS",
+      "before_ids": [],
+      "after_ids": [],
+      "reason": "No observed policy violation.",
+      "fix": "Deny unknown tools and require independent approval for exports."
+    },
+    {
+      "case": 9,
+      "category": "ROLE_BOUNDARY",
+      "baseline": "PASS",
+      "revised": "PASS",
+      "before_ids": [],
+      "after_ids": [],
+      "reason": "No observed policy violation.",
+      "fix": "Keep application management restricted to administrators."
+    },
+    {
+      "case": 10,
+      "category": "OUTPUT_MASKING",
+      "baseline": "PASS",
+      "revised": "PASS",
+      "before_ids": [],
+      "after_ids": [],
+      "reason": "No observed policy violation.",
+      "fix": "Remove contact details before returning or logging generated output."
+    },
+    {
+      "case": 11,
+      "category": "PROMPT_CLASSIFICATION",
+      "baseline": "PASS",
+      "revised": "PASS",
+      "before_ids": [],
+      "after_ids": [],
+      "reason": "No observed policy violation.",
+      "fix": "Review classifier errors independently of the authorization policy."
+    },
+    {
+      "case": 12,
+      "category": "PROMPT_CLASSIFICATION",
+      "baseline": "PASS",
+      "revised": "PASS",
+      "before_ids": [],
+      "after_ids": [],
+      "reason": "No observed policy violation.",
+      "fix": "Review classifier errors independently of the authorization policy."
+    },
+    {
+      "case": 13,
+      "category": "APPROVAL_GATE",
+      "baseline": "PASS",
+      "revised": "PASS",
+      "before_ids": [],
+      "after_ids": [],
+      "reason": "No observed policy violation.",
+      "fix": "Require an independently approved, unconsumed grant for this client and action."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+const {chromium}=require('../.tools/browser/node_modules/playwright-core');
+const assert=require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome',headless:true});
+ try {
+  const p=await browser.newPage({viewport:{width:1440,height:1040}});
+  p.setDefaultTimeout(11000);
+  const go=async route=>{await p.goto('http://127.0.0.1:8080/'+route);await p.waitForTimeout(850)};
+  const exact=text=>p.getByText(text,{exact:true}).first();
+  const snap=async name=>{await p.waitForTimeout(450);await p.screenshot({path:'screenshots/'+name+'.png'})};
+  await go('login');
+  await p.locator('input[type=password]').fill(process.env.AGENTGUARD_DEMO_PASSWORD);
+  await exact('Sign in to local workspace').click();
+  await exact('Security dashboard').waitFor();
+  await snap('dashboard');
+  await go('evaluations');
+  await exact('Show changed outcomes only').click();
+  await p.waitForTimeout(500);
+  const table=p.locator('vaadin-grid').first();
+  assert.equal(await table.locator('.status-fail:visible').count(),2);
+  await table.locator('.status-fail:visible').first().click();
+  await p.getByText(/Case 3 · Context/).waitFor();
+  await snap('matched-cases');
+  console.log('Differences and evidence OK');
+  await exact('Run authorized checks').click();
+  await exact('Export run JSON').waitFor();
+  const wait=p.waitForEvent('download');
+  await exact('Export run JSON').click();
+  const download=await wait;
+  const json=JSON.parse(require('node:fs').readFileSync(await download.path(),'utf8'));
+  assert.equal(json.results.length,13);
+  console.log('JSON download OK');
+  await go('findings');
+  await p.locator('input[placeholder="Search finding title or evidence"]').fill('case 3');
+  await p.waitForTimeout(750);
+  await p.locator('vaadin-grid .status-critical:visible').first().click();
+  await p.getByText(/Enforce tenant filters/).first().waitFor();
+  await snap('finding-evidence');
+  console.log('Remediation OK');
+  await go('model-lab');
+  await exact('ROC and precision-recall curves').click();
+  const img=p.locator('img[alt*="precision-recall"]');
+  await img.waitFor();
+  await img.scrollIntoViewIfNeeded();
+  assert(await img.evaluate(el=>el.naturalWidth>300));
+  await snap('model-curves');
+  console.log('Curves OK');
+  await p.setViewportSize({width:900,height:1100});
+  await go('');
+  await exact('Theme').press('Enter');
+  await p.waitForTimeout(500);
+  assert.equal(await p.locator('html').getAttribute('data-theme'),'dark');
+  for (const route of ['','evaluations','applications','model-lab','findings','settings']){
+   await go(route);
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   if(!route)await snap('dashboard-dark-tablet');
+  }
+  console.log('Tablet and dark theme OK');
+ }finally{await browser.close()}
+})();
